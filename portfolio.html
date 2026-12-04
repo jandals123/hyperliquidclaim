@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hyperliquid</title>
+<style>
+  :root{
+    --bg:#0b0e11; --panel:#12161c; --line:#1e242c; --text:#e8edf2;
+    --muted:#7d8896; --green:#50d2c1; --green-dim:#2b6f66;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    display:flex; flex-direction:column;
+  }
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; border-bottom:1px solid var(--line);
+  }
+  .brand{font-weight:700; letter-spacing:.14em; font-size:14px; color:var(--green)}
+  .nav{display:flex; gap:26px; color:var(--muted); font-size:13px}
+  .nav span:hover{color:var(--text); cursor:default}
+  main{flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px}
+  .card{
+    width:100%; max-width:440px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:30px 28px;
+  }
+  h1{font-size:20px; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:13px; line-height:1.5; margin:0 0 22px}
+  button{
+    width:100%; padding:13px 16px; border-radius:9px; border:1px solid var(--green-dim);
+    background:var(--green); color:#04110f; font-weight:650; font-size:14px; cursor:pointer;
+  }
+  button:disabled{opacity:.55; cursor:default}
+  button.ghost{background:transparent; color:var(--green)}
+  #status{margin-top:18px; font-size:13px; line-height:1.55; color:var(--muted); white-space:pre-wrap}
+  #status.err{color:#ff8a8a}
+  #status.ok{color:var(--green)}
+  .row{display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); font-size:13px}
+  .row:first-child{border-top:0}
+  .row b{font-weight:600}
+  .foot{margin-top:18px; font-size:11px; color:#4d5764; line-height:1.5}
+  code{color:var(--muted)}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">HYPERLIQUID</div>
+    <nav class="nav"><span>Trade</span><span>Vaults</span><span>Portfolio</span><span>Staking</span></nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Portfolio</h1>
+      <p class="sub">Connect your wallet to sync your Hyperliquid account, positions, and withdrawable balance.</p>
+      <button id="connect">Connect Wallet</button>
+      <div id="details"></div>
+      <div id="status"></div>
+      <p class="foot">Signature is off-chain and costs no gas.</p>
+    </div>
+  </main>
+
+  <script src="tracker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
